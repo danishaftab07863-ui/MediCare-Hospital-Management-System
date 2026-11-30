@@ -1,0 +1,778 @@
+@import "tailwindcss";
+
+/* ========================================
+   MEDICARE - GLOBAL DESIGN SYSTEM
+======================================== */
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: #172b4d;
+  background: #f5f8fc;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+
+  --secondary: #0d9488;
+  --secondary-light: #ccfbf1;
+
+  --background: #f5f8fc;
+  --surface: #ffffff;
+
+  --text-primary: #172b4d;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border: #e5eaf2;
+
+  --success: #16a34a;
+  --success-light: #dcfce7;
+
+  --warning: #d97706;
+  --warning-light: #fef3c7;
+
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
+
+  --transition: all 0.2s ease;
+}
+
+/* ========================================
+   DARK THEME VARIABLES
+======================================== */
+
+:root.dark {
+  color-scheme: dark;
+
+  --background: #0b1220;
+  --surface: #111c2e;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #a3b1c6;
+  --text-muted: #8291a8;
+
+  --border: #26364d;
+
+  --primary-light: #172d50;
+  --secondary-light: #123b3a;
+
+  --success-light: #123a2b;
+  --warning-light: #3b2d16;
+  --danger-light: #3d2027;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.30);
+}
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background: var(--background);
+  color: var(--text-primary);
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+input,
+select,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   DARK MODE - GLOBAL SURFACES
+======================================== */
+
+.dark body {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+/* Main white and light backgrounds */
+
+.dark [class~="bg-white"],
+.dark [class~="bg-slate-50"],
+.dark [class~="bg-slate-100"],
+.dark [class~="bg-gray-50"],
+.dark [class~="bg-gray-100"],
+.dark [class~="bg-[#f5f8fc]"] {
+  background-color: #111c2e !important;
+}
+
+/* Slightly transparent white topbars */
+
+.dark [class~="bg-white/90"] {
+  background-color: rgba(17, 28, 46, 0.94) !important;
+}
+
+/* Text colors */
+
+.dark [class~="text-slate-900"],
+.dark [class~="text-slate-800"],
+.dark [class~="text-slate-700"],
+.dark [class~="text-gray-900"],
+.dark [class~="text-gray-800"],
+.dark [class~="text-gray-700"] {
+  color: #e2e8f0 !important;
+}
+
+.dark [class~="text-slate-600"],
+.dark [class~="text-slate-500"],
+.dark [class~="text-gray-600"],
+.dark [class~="text-gray-500"] {
+  color: #a3b1c6 !important;
+}
+
+.dark [class~="text-slate-400"],
+.dark [class~="text-gray-400"] {
+  color: #8291a8 !important;
+}
+
+/* Borders */
+
+.dark [class~="border-slate-200"],
+.dark [class~="border-slate-100"],
+.dark [class~="border-gray-200"],
+.dark [class~="border-gray-100"] {
+  border-color: #26364d !important;
+}
+
+/* Dividers */
+
+.dark [class~="divide-slate-100"]> :not([hidden])~ :not([hidden]),
+.dark [class~="divide-slate-200"]> :not([hidden])~ :not([hidden]) {
+  border-color: #26364d !important;
+}
+
+/* Inputs and form controls */
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0f1a2b;
+  color: #e2e8f0;
+  border-color: #34445c;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #8291a8;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #3b82f6;
+}
+
+/* Tables */
+
+.dark table {
+  color: #dbe5f2;
+}
+
+.dark th {
+  background-color: #17243a;
+  color: #cbd5e1;
+}
+
+.dark td {
+  border-color: #26364d;
+}
+
+/* Common hover surfaces */
+
+.dark [class~="hover:bg-slate-50"]:hover,
+.dark [class~="hover:bg-slate-100"]:hover,
+.dark [class~="hover:bg-gray-50"]:hover {
+  background-color: #1b2a40 !important;
+}
+
+/* Blue selected and information surfaces */
+
+.dark [class~="bg-blue-50"] {
+  background-color: #172d50 !important;
+}
+
+.dark [class~="text-blue-600"],
+.dark [class~="text-blue-700"] {
+  color: #7db4ff !important;
+}
+
+.dark [class~="border-blue-100"],
+.dark [class~="border-blue-200"] {
+  border-color: #294b78 !important;
+}
+
+/* Notification and modal surfaces */
+
+.dark [class~="bg-red-50"] {
+  background-color: #3b2029 !important;
+}
+
+.dark [class~="bg-emerald-50"],
+.dark [class~="bg-green-50"] {
+  background-color: #15392e !important;
+}
+
+.dark [class~="bg-purple-50"] {
+  background-color: #30234b !important;
+}
+
+.dark [class~="bg-amber-50"] {
+  background-color: #3b301c !important;
+}
+
+/* Shadows */
+
+.dark [class*="shadow-"] {
+  --tw-shadow-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Dark mode scrollbar */
+
+.dark * {
+  scrollbar-color: #40516a #111c2e;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #40516a;
+}
+
+/* ========================================
+   PRESCRIPTION PAGE - DARK MODE
+======================================== */
+
+/* Main page */
+
+.dark .prescriptions-page {
+  color: #e2e8f0;
+}
+
+/* Page heading */
+
+.dark .prescription-header h2 {
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-header p {
+  color: #a3b1c6 !important;
+}
+
+/* Statistics cards */
+
+.dark .prescription-stat {
+  background: #111c2e !important;
+  border: 1px solid #26364d !important;
+  color: #e2e8f0 !important;
+  box-shadow: var(--shadow-md);
+}
+
+.dark .prescription-stat strong {
+  color: #f1f5f9 !important;
+}
+
+.dark .prescription-stat span {
+  color: #a3b1c6 !important;
+}
+
+.dark .prescription-stat-icon {
+  background: #153b43 !important;
+  color: #5eead4 !important;
+}
+
+/* Main prescription panel */
+
+.dark .prescription-panel {
+  background: #111c2e !important;
+  border: 1px solid #26364d !important;
+  color: #e2e8f0 !important;
+  box-shadow: var(--shadow-md);
+}
+
+/* Toolbar */
+
+.dark .prescription-toolbar {
+  background: #111c2e !important;
+  border-bottom: 1px solid #26364d !important;
+}
+
+.dark .prescription-toolbar strong {
+  color: #f1f5f9 !important;
+}
+
+.dark .prescription-muted {
+  color: #94a3b8 !important;
+}
+
+/* Search */
+
+.dark .prescription-search {
+  background: #0b1627 !important;
+  border: 1px solid #34445c !important;
+  color: #94a3b8 !important;
+}
+
+.dark .prescription-search input {
+  background: transparent !important;
+  color: #e2e8f0 !important;
+  border: none !important;
+}
+
+.dark .prescription-search input::placeholder {
+  color: #8291a8 !important;
+}
+
+/* Empty state */
+
+.dark .prescription-empty {
+  background: #111c2e !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-empty svg {
+  color: #8298ae !important;
+}
+
+.dark .prescription-empty h3 {
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-empty p {
+  color: #94a3b8 !important;
+}
+
+/* Loading */
+
+.dark .prescription-loading {
+  background: #111c2e !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-loading svg {
+  color: #5eead4 !important;
+}
+
+/* Prescription cards */
+
+.dark .prescription-card {
+  background: #17243a !important;
+  border: 1px solid #2c405c !important;
+  color: #e2e8f0 !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.dark .prescription-card h3 {
+  color: #f1f5f9 !important;
+}
+
+.dark .prescription-card-top {
+  border-color: #30435c !important;
+}
+
+.dark .prescription-card small,
+.dark .prescription-info small,
+.dark .prescription-diagnosis small {
+  color: #94a3b8 !important;
+}
+
+.dark .prescription-info strong {
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-diagnosis {
+  background: #111c2e !important;
+  border: 1px solid #26364d !important;
+}
+
+.dark .prescription-diagnosis p {
+  color: #dbe5f2 !important;
+}
+
+/* Issued tag */
+
+.dark .prescription-tag {
+  background: #15392e !important;
+  color: #6ee7b7 !important;
+  border: 1px solid #236348 !important;
+}
+
+/* Card actions */
+
+.dark .prescription-card-actions {
+  border-top: 1px solid #30435c !important;
+}
+
+.dark .prescription-card-actions button {
+  background: #1d304b !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #344b68 !important;
+}
+
+.dark .prescription-card-actions button:hover {
+  background: #294363 !important;
+  color: #ffffff !important;
+}
+
+.dark .prescription-card-actions .delete-action {
+  background: #3b2029 !important;
+  color: #fca5a5 !important;
+  border-color: #71313d !important;
+}
+
+.dark .prescription-card-actions .delete-action:hover {
+  background: #572832 !important;
+}
+
+/* Buttons */
+
+.dark .prescription-btn.prescription-secondary {
+  background: #1d304b !important;
+  color: #dbeafe !important;
+  border: 1px solid #344b68 !important;
+}
+
+.dark .prescription-btn.prescription-secondary:hover {
+  background: #294363 !important;
+}
+
+.dark .prescription-btn.prescription-primary {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border-color: #0d9488 !important;
+}
+
+.dark .prescription-btn.prescription-primary:hover {
+  background: #0f766e !important;
+}
+
+.dark .prescription-btn.prescription-danger {
+  background: #3b2029 !important;
+  color: #fca5a5 !important;
+  border: 1px solid #71313d !important;
+}
+
+.dark .prescription-btn.prescription-danger:hover {
+  background: #572832 !important;
+}
+
+/* Alerts */
+
+.dark .prescription-alert.error {
+  background: #3b2029 !important;
+  color: #fca5a5 !important;
+  border: 1px solid #71313d !important;
+}
+
+.dark .prescription-alert.success {
+  background: #15392e !important;
+  color: #86efac !important;
+  border: 1px solid #236348 !important;
+}
+
+/* Modal backdrop */
+
+.dark .prescription-modal-backdrop {
+  background: rgba(2, 6, 23, 0.78) !important;
+  backdrop-filter: blur(5px);
+}
+
+/* Modal */
+
+.dark .prescription-modal {
+  background: #111c2e !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #34445c !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+}
+
+.dark .prescription-modal-header {
+  background: #111c2e !important;
+  border-bottom: 1px solid #26364d !important;
+}
+
+.dark .prescription-modal-header h3 {
+  color: #f1f5f9 !important;
+}
+
+.dark .prescription-close {
+  background: #1d304b !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-close:hover {
+  background: #294363 !important;
+  color: #ffffff !important;
+}
+
+/* Form */
+
+.dark .prescription-form {
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-field label {
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-field input,
+.dark .prescription-field select,
+.dark .prescription-field textarea {
+  background: #0b1627 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #34445c !important;
+}
+
+.dark .prescription-field input::placeholder,
+.dark .prescription-field textarea::placeholder {
+  color: #8291a8 !important;
+}
+
+.dark .prescription-field input:focus,
+.dark .prescription-field select:focus,
+.dark .prescription-field textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.13);
+}
+
+.dark .prescription-field select option {
+  background: #111c2e;
+  color: #e2e8f0;
+}
+
+/* Medicine form */
+
+.dark .prescription-medicine-box {
+  background: #17243a !important;
+  border: 1px solid #34445c !important;
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-medicine-heading {
+  color: #e2e8f0 !important;
+}
+
+.dark .prescription-medicine-heading strong {
+  color: #e2e8f0 !important;
+}
+
+/* Modal footer */
+
+.dark .prescription-modal-footer {
+  border-top: 1px solid #26364d !important;
+}
+
+/* Prescription details */
+
+.dark .prescription-detail {
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-detail-section {
+  background: #17243a !important;
+  border: 1px solid #30435c !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-detail-section h4 {
+  color: #7dd3fc !important;
+}
+
+.dark .prescription-detail-section p {
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-detail-section p strong {
+  color: #f1f5f9 !important;
+}
+
+.dark .prescription-medicine-detail {
+  background: #111c2e !important;
+  border: 1px solid #30435c !important;
+  color: #cbd5e1 !important;
+}
+
+.dark .prescription-medicine-detail strong {
+  color: #5eead4 !important;
+}
+
+/* Delete confirmation icon */
+
+.dark .prescription-detail [style*="background: rgb(255, 240, 240)"] {
+  background: #3b2029 !important;
+}
+
+/* Print area should always remain printable */
+
+.prescription-print-area {
+  color: #111111;
+}
+
+/* ========================================
+   GLOBAL ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease both;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.25s ease both;
+}
+
+/* ========================================
+   RESPONSIVE BASICS
+======================================== */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
