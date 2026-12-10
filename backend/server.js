@@ -31,10 +31,17 @@ const app = express();
 app.use(helmet());
 
 // CORS
-const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, "");
+const frontendOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+if (frontendOrigins.length === 0) {
+    throw new Error("FRONTEND_URL must contain at least one frontend origin");
+}
 
 app.use(cors({
-    origin: frontendUrl,
+    origin: frontendOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"]
 }));

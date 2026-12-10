@@ -34,5 +34,18 @@ npm run dev
 ```
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 
+## Deploy the frontend to Vercel or Cloudflare Pages
+Deploy the `frontend/` directory as a static Vite app, using `npm run build` and `dist` as the output directory. Set this build environment variable on each hosting platform:
+
+- `VITE_API_URL` – the public URL of the deployed backend, ending in `/api` (for example, `https://api.example.com/api`). Do not use `localhost` for a deployed frontend.
+
+On the backend deployment, set `FRONTEND_URL` to a comma-separated list of exact frontend origins, including the scheme and hostname but no path. For example:
+
+```text
+FRONTEND_URL=https://your-app.vercel.app,https://your-site.pages.dev
+```
+
+Add any custom domains you use to the same list. The local default (`http://localhost:5173`) is used only when `FRONTEND_URL` is unset. Redeploy the frontend and restart/redeploy the backend after changing environment variables. Keep the backend on a host that supports this Express/Node.js server; Vercel and Cloudflare Pages are configured here to host the frontend.
+
 ## Production note
 This is a development starter, not a production-ready clinical system. Before handling real patient information, add a formal privacy/security review, audit logging, robust appointment slot locking, backups, and a compliant payment provider. Use dummy data during development.
