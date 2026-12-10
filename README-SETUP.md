@@ -35,7 +35,11 @@ npm run dev
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 
 ## Deploy the frontend to Vercel or Cloudflare Pages
-Deploy the `frontend/` directory as a static Vite app, using `npm run build` and `dist` as the output directory. Set this build environment variable on each hosting platform:
+The Vercel configuration in the repository root builds the frontend and serves `frontend/dist`. Keep Vercel's Root Directory set to the repository root to use it. If you instead set the Root Directory to `frontend`, use Vite's defaults: `npm run build` and `dist`.
+
+For Cloudflare Pages, set the Root directory to `frontend`, the build command to `npm run build`, and the build output directory to `dist`. Do not deploy the source folder directly.
+
+Set this build environment variable on each hosting platform:
 
 - `VITE_API_URL` – the public URL of the deployed backend, ending in `/api` (for example, `https://api.example.com/api`). Do not use `localhost` for a deployed frontend.
 
