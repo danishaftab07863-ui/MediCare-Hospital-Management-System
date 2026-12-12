@@ -34,22 +34,20 @@ npm run dev
 ```
 Open the Vite URL shown in the terminal (normally `http://localhost:5173`).
 
-## Deploy the frontend to Vercel or Cloudflare Pages
-The Vercel configuration in the repository root builds the frontend and serves `frontend/dist`. Keep Vercel's Root Directory set to the repository root to use it. If you instead set the Root Directory to `frontend`, use Vite's defaults: `npm run build` and `dist`.
+## Deploy the frontend to Vercel and the backend to Render
 
-For Cloudflare Pages, set the Root directory to `frontend`, the build command to `npm run build`, and the build output directory to `dist`. Do not deploy the source folder directly.
+The repository includes a Vercel frontend configuration (`vercel.json`) and a Render backend blueprint (`render.yaml`). Deploy both from the repository root; do not set a subdirectory as the Vercel project root.
 
-Set this build environment variable on each hosting platform:
+1. Create a MongoDB Atlas database and a database user. Configure Atlas Network Access to allow connections from Render. Use the URI for the dedicated `medicare_hms` database.
+2. Import this repository into Vercel. Vercel builds `frontend/` and serves `frontend/dist`. Once it assigns your site a URL, note its origin (scheme and hostname only, such as `https://medicare-example.vercel.app`).
+3. In Render, create a Blueprint from this repository and provide the requested `MONGO_URI` and `FRONTEND_URL` values. Set `FRONTEND_URL` to the Vercel origin. The blueprint generates a `JWT_SECRET` and provisions a persistent disk for private medical-record uploads. The disk requires a paid Render instance.
+4. After the Render service is deployed, copy its public URL. In Vercel Project Settings → Environment Variables, set `VITE_API_URL` to that URL followed by `/api` (for example, `https://medicare-api.onrender.com/api`) for Production, Preview, and Development as needed. Redeploy Vercel after setting it.
+5. To create the first administrator, temporarily add `ADMIN_NAME`, `ADMIN_EMAIL`, and a unique `ADMIN_PASSWORD` (at least 12 characters) to the Render service environment, then run `npm run seed:admin` from the backend service shell. Remove the temporary password variable after the account is created.
+6. Confirm the API responds at the Render service root URL and sign in through the Vercel site. Add any custom frontend domains to `FRONTEND_URL` as comma-separated origins, then restart/redeploy the backend.
 
-- `VITE_API_URL` – the public URL of the deployed backend, ending in `/api` (for example, `https://api.example.com/api`). Do not use `localhost` for a deployed frontend.
+Keep all secrets in the hosting providers' environment settings; never commit them. The Render service uses the Node.js backend and persistent storage, while Vercel hosts the frontend. Do not set `VITE_API_URL` to `localhost` in a deployed frontend.
 
-On the backend deployment, set `FRONTEND_URL` to a comma-separated list of exact frontend origins, including the scheme and hostname but no path. For example:
-
-```text
-FRONTEND_URL=https://your-app.vercel.app,https://your-site.pages.dev
-```
-
-Add any custom domains you use to the same list. The local default (`http://localhost:5173`) is used only when `FRONTEND_URL` is unset. Redeploy the frontend and restart/redeploy the backend after changing environment variables. Keep the backend on a host that supports this Express/Node.js server; Vercel and Cloudflare Pages are configured here to host the frontend.
+For Cloudflare Pages instead, set the Root directory to `frontend`, the build command to `npm run build`, and the build output directory to `dist`.
 
 ## Production note
 This is a development starter, not a production-ready clinical system. Before handling real patient information, add a formal privacy/security review, audit logging, robust appointment slot locking, backups, and a compliant payment provider. Use dummy data during development.
